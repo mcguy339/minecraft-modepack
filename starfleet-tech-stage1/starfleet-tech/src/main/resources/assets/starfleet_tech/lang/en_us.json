@@ -1,0 +1,8 @@
+{
+  "itemGroup.starfleet_tech": "Starfleet Tech",
+  "block.starfleet_tech.helm_console": "Helm Console",
+  "block.starfleet_tech.impulse_engine": "Impulse Engine",
+  "block.starfleet_tech.warp_core": "Warp Core",
+  "item.starfleet_tech.tricorder": "Tricorder",
+  "item.starfleet_tech.phaser": "Phaser"
+}
