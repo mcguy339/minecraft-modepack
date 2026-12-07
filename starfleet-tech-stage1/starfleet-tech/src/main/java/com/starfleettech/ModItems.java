@@ -9,10 +9,14 @@ public class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, StarfleetTech.MOD_ID);
 
-    // Placeholder items. Real behavior comes in later stages.
     public static final RegistryObject<Item> TRICORDER =
-            ITEMS.register("tricorder", () -> new Item(new Item.Properties().stacksTo(1)));
+            ITEMS.register("tricorder", () -> new TricorderItem(new Item.Properties().stacksTo(1)));
 
+    // Placeholder: no behavior yet.
     public static final RegistryObject<Item> PHASER =
             ITEMS.register("phaser", () -> new Item(new Item.Properties().stacksTo(1)));
+
+    // Warp fuel.
+    public static final RegistryObject<Item> DILITHIUM_CRYSTAL =
+            ITEMS.register("dilithium_crystal", () -> new Item(new Item.Properties()));
 }
