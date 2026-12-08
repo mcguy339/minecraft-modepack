@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "starfleet_tech:helm_console",
+    "starfleet_tech:impulse_engine",
+    "starfleet_tech:warp_core",
+    "starfleet_tech:warp_console",
+    "starfleet_tech:replicator",
+    "starfleet_tech:dilithium_ore"
+  ]
+}

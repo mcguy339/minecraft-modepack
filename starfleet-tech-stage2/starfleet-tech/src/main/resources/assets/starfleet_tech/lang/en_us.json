@@ -1,0 +1,12 @@
+{
+  "itemGroup.starfleet_tech": "Starfleet Tech",
+  "block.starfleet_tech.helm_console": "Helm Console",
+  "block.starfleet_tech.impulse_engine": "Impulse Engine",
+  "block.starfleet_tech.warp_core": "Warp Core",
+  "block.starfleet_tech.warp_console": "Warp Console",
+  "block.starfleet_tech.replicator": "Replicator",
+  "block.starfleet_tech.dilithium_ore": "Dilithium Ore",
+  "item.starfleet_tech.tricorder": "Tricorder",
+  "item.starfleet_tech.phaser": "Phaser",
+  "item.starfleet_tech.dilithium_crystal": "Dilithium Crystal"
+}
