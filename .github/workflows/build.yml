@@ -7,22 +7,22 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: starfleet-tech-stage1/starfleet-tech
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.8
-          build-root-directory: starfleet-tech-stage1/starfleet-tech
+
       - name: Build
         run: gradle build
+
       - uses: actions/upload-artifact@v4
         with:
           name: starfleet-tech-jar
-          path: starfleet-tech-stage1/starfleet-tech/build/libs/*.jar
+          path: build/libs/*.jar
