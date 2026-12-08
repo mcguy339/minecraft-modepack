@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "starfleet_tech:block/dilithium_ore"
-  }
-}
