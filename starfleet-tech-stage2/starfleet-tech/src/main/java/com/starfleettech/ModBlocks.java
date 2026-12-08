@@ -15,20 +15,20 @@ public class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
             DeferredRegister.create(ForgeRegistries.BLOCKS, StarfleetTech.MOD_ID);
 
-    // Placeholders for now (flying uses Eureka's helm and engines).
+    // Ship parts. Flying itself still uses Eureka's helm and engines.
     public static final RegistryObject<Block> HELM_CONSOLE = registerBlock("helm_console",
-            () -> new Block(BlockBehaviour.Properties.of()
+            () -> new HelmConsoleBlock(BlockBehaviour.Properties.of()
                     .strength(3.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
 
     public static final RegistryObject<Block> IMPULSE_ENGINE = registerBlock("impulse_engine",
-            () -> new Block(BlockBehaviour.Properties.of()
+            () -> new DriveBlock(BlockBehaviour.Properties.of()
                     .strength(3.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)
-                    .lightLevel(state -> 8)));
+                    .lightLevel(state -> 8), "Impulse Engine"));
 
     public static final RegistryObject<Block> WARP_CORE = registerBlock("warp_core",
-            () -> new Block(BlockBehaviour.Properties.of()
+            () -> new DriveBlock(BlockBehaviour.Properties.of()
                     .strength(4.0f).requiresCorrectToolForDrops().sound(SoundType.METAL)
-                    .lightLevel(state -> 12)));
+                    .lightLevel(state -> 12), "Warp Core"));
 
     // Working blocks.
     public static final RegistryObject<Block> WARP_CONSOLE = registerBlock("warp_console",

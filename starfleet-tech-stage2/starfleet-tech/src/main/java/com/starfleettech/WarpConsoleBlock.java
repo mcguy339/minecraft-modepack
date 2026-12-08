@@ -16,13 +16,19 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Right-click: cycle the destination. Sneak + right-click: engage warp.
- * The console must be part of a Valkyrien Skies ship.
+ * The console must be part of a Valkyrien Skies ship that has at least one
+ * Warp Core and one Impulse Engine. Players near the console travel with the ship.
  */
 public class WarpConsoleBlock extends Block {
     private static final double ARRIVAL_HEIGHT = 200.0;
+    private static final double CARRY_RADIUS = 16.0;
 
     public WarpConsoleBlock(Properties properties) {
         super(properties);
@@ -73,16 +79,26 @@ public class WarpConsoleBlock extends Block {
         }
 
         Object ship;
+        ShipBridge.ShipParts parts;
         try {
             ship = ShipBridge.getShipAt(level, pos);
+            parts = ship == null ? null : ShipBridge.countParts(level, ship);
         } catch (ReflectiveOperationException | RuntimeException e) {
-            StarfleetTech.LOGGER.error("Could not look up the ship for the warp console", e);
+            StarfleetTech.LOGGER.error("Could not read the ship for the warp console", e);
             say(player, "Warp failed: could not read the ship (see the game log).", ChatFormatting.RED);
             return;
         }
         if (ship == null) {
             say(player, "This console must be built on a ship (assemble it with Valkyrien Skies first).",
                     ChatFormatting.RED);
+            return;
+        }
+        if (parts.warpCores() < 1) {
+            say(player, "The ship needs a Warp Core to go to warp.", ChatFormatting.RED);
+            return;
+        }
+        if (parts.engines() < 1) {
+            say(player, "The ship needs at least one Impulse Engine to go to warp.", ChatFormatting.RED);
             return;
         }
 
@@ -92,8 +108,40 @@ public class WarpConsoleBlock extends Block {
         }
 
         try {
+            ShipBridge.ShipState before = ShipBridge.getState(ship);
+            Vec3 consoleWorld = ShipBridge.getWorldPos(level, pos);
+
+            List<ServerPlayer> travelers = new ArrayList<>();
+            for (ServerPlayer other : level.players()) {
+                if (other.position().distanceTo(consoleWorld) <= CARRY_RADIUS) {
+                    travelers.add(other);
+                }
+            }
+            if (!travelers.contains(player)) {
+                travelers.add(player);
+            }
+
+            List<Vec3> offsets = new ArrayList<>();
+            for (ServerPlayer traveler : travelers) {
+                offsets.add(traveler.position().subtract(
+                        before.position().x(), before.position().y(), before.position().z()));
+            }
+
             say(player, "Engaging warp to " + destination.name() + "...", ChatFormatting.GREEN);
-            ShipBridge.warp(ship, target, ARRIVAL_HEIGHT);
+            ShipBridge.WarpResult result = ShipBridge.warp(ship, target, ARRIVAL_HEIGHT);
+
+            for (int i = 0; i < travelers.size(); i++) {
+                Vec3 offset = offsets.get(i);
+                Vec3 arrival = new Vec3(
+                        result.newPosition().x() + offset.x,
+                        result.newPosition().y() + offset.y + 0.1,
+                        result.newPosition().z() + offset.z);
+                try {
+                    ShipBridge.teleportEntity(travelers.get(i), target, arrival);
+                } catch (ReflectiveOperationException | RuntimeException e) {
+                    StarfleetTech.LOGGER.error("Could not carry a player along with the ship", e);
+                }
+            }
         } catch (ReflectiveOperationException | RuntimeException e) {
             StarfleetTech.LOGGER.error("Warp failed", e);
             refundFuel(player);
